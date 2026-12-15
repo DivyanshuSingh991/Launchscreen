@@ -6,7 +6,7 @@
  * You can also override it via query string: ?redirect=https://...
  */
 const STANYA_CONFIG = {
-  redirectUrl: "https://revoice-diagnostics.vercel.app/",
+  redirectUrl: "https://stanya.work/",
   countdownSeconds: 10,
   postZeroDelayMs: 2500
 };
@@ -185,7 +185,7 @@ class ConfettiCelebration {
     this.ctx = canvas.getContext("2d");
     this.particles = [];
     this.rafId = null;
-    this.colors = ["#07b8b0", "#9ce4f9", "#f3887d", "#cc5496", "#fde047", "#ffffff"];
+    this.colors = ["#8a3f54", "#e5989b", "#f4a896", "#eab308", "#f5dce0", "#c96475"];
     this.onResize = () => this.resize();
   }
 
@@ -322,8 +322,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const openWebsiteBtn = document.getElementById("open-website-btn");
   const autoOpenStatus = document.getElementById("auto-open-status");
 
-  // Matches r="108" in SVG progress ring
-  const RING_CIRCUMFERENCE = 2 * Math.PI * 108;
+  // Matches r="106" in SVG progress ring
+  const RING_CIRCUMFERENCE = 2 * Math.PI * 106;
   ringProgress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
 
   function bindIconToggle(button, onIcon, offIcon, onChange) {
