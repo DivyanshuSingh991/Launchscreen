@@ -6,9 +6,9 @@
  * You can also override it via query string: ?redirect=https://...
  */
 const STANYA_CONFIG = {
-  redirectUrl: "https://stanya.work/",
+  redirectUrl: "https://revoice-diagnostics.vercel.app/",
   countdownSeconds: 10,
-  postZeroDelayMs: 1100
+  postZeroDelayMs: 2500
 };
 
 const STATUS_MESSAGES = {
@@ -24,36 +24,6 @@ const STATUS_MESSAGES = {
   1: "Launching now...",
   0: "Stanya is live! Redirecting to the portal..."
 };
-
-// Build pastel mandala SVG petals to match the Stanya visual motif
-function populateMandala(svgEl) {
-  if (!svgEl) return;
-  const ns = "http://www.w3.org/2000/svg";
-  const rings = [
-    { count: 12, radius: 28, rx: 5, ry: 10, colors: ["#F9A8D4", "#FDBA74", "#93C5FD", "#C4B5FD"] },
-    { count: 16, radius: 52, rx: 6, ry: 13, colors: ["#F472B6", "#FBBF24", "#60A5FA", "#A78BFA"] },
-    { count: 20, radius: 78, rx: 5.5, ry: 12, colors: ["#FBCFE8", "#FDE68A", "#BFDBFE", "#DDD6FE"] }
-  ];
-
-  const group = document.createElementNS(ns, "g");
-  group.setAttribute("opacity", "0.75");
-
-  rings.forEach((ring) => {
-    for (let i = 0; i < ring.count; i++) {
-      const angle = (360 / ring.count) * i;
-      const petal = document.createElementNS(ns, "ellipse");
-      petal.setAttribute("cx", "100");
-      petal.setAttribute("cy", String(100 - ring.radius));
-      petal.setAttribute("rx", String(ring.rx));
-      petal.setAttribute("ry", String(ring.ry));
-      petal.setAttribute("fill", ring.colors[i % ring.colors.length]);
-      petal.setAttribute("transform", `rotate(${angle} 100 100)`);
-      group.appendChild(petal);
-    }
-  });
-
-  svgEl.appendChild(group);
-}
 
 // Web Audio synthesizer for gentle ceremonial countdown ticks and launch chord
 class SoundEngine {
@@ -84,7 +54,6 @@ class SoundEngine {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
 
-    // Gently rise in pitch over the last 3 seconds
     const freq = secondsLeft <= 3 ? 660 + (3 - secondsLeft) * 60 : 520;
     osc.type = "sine";
     osc.frequency.setValueAtTime(freq, now);
@@ -103,11 +72,11 @@ class SoundEngine {
     const ctx = this.ensureContext();
     if (!ctx) return;
 
-    const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 major arpeggio
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
     const now = ctx.currentTime;
 
     notes.forEach((freq, idx) => {
-      const start = now + idx * 0.08;
+      const start = now + idx * 0.075;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
 
@@ -115,13 +84,13 @@ class SoundEngine {
       osc.frequency.setValueAtTime(freq, start);
 
       gain.gain.setValueAtTime(0.001, start);
-      gain.gain.exponentialRampToValueAtTime(0.14, start + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.75);
+      gain.gain.exponentialRampToValueAtTime(0.15, start + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.9);
 
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(start);
-      osc.stop(start + 0.8);
+      osc.stop(start + 0.95);
     });
   }
 }
@@ -153,45 +122,14 @@ class VoiceEngine {
     if (!voices.length) return;
 
     const femaleKeywords = [
-      "veena",
-      "lekha",
-      "neerja",
-      "heera",
-      "samantha",
-      "victoria",
-      "karen",
-      "moira",
-      "tessa",
-      "fiona",
-      "serena",
-      "kate",
-      "ava",
-      "allison",
-      "susan",
-      "zira",
-      "hazel",
-      "jenny",
-      "aria",
-      "sonia",
-      "libby",
-      "google uk english female",
-      "google us english",
-      "female",
-      "woman"
+      "veena", "lekha", "neerja", "heera", "samantha", "victoria",
+      "karen", "moira", "tessa", "fiona", "serena", "kate", "ava",
+      "allison", "susan", "zira", "hazel", "jenny", "aria", "sonia",
+      "libby", "google uk english female", "google us english", "female", "woman"
     ];
     const maleKeywords = [
-      "daniel",
-      "alex",
-      "rishi",
-      "oliver",
-      "arthur",
-      "thomas",
-      "david",
-      "mark",
-      "george",
-      "ryan",
-      "fred",
-      "male"
+      "daniel", "alex", "rishi", "oliver", "arthur", "thomas",
+      "david", "mark", "george", "ryan", "fred", "male"
     ];
 
     const isEnglish = (v) => /^en\b/i.test(v.lang || "");
@@ -240,6 +178,105 @@ class VoiceEngine {
   }
 }
 
+// Celebratory particle confetti engine on HTML5 Canvas
+class ConfettiCelebration {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext("2d");
+    this.particles = [];
+    this.rafId = null;
+    this.colors = ["#07b8b0", "#9ce4f9", "#f3887d", "#cc5496", "#fde047", "#ffffff"];
+    this.onResize = () => this.resize();
+  }
+
+  resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.width = window.innerWidth;
+    this.height = window.innerHeight;
+    this.canvas.width = Math.floor(this.width * dpr);
+    this.canvas.height = Math.floor(this.height * dpr);
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  spawnBurst(originX, originY, count) {
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 3 + Math.random() * 10;
+      this.particles.push({
+        x: originX,
+        y: originY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 4,
+        w: 7 + Math.random() * 7,
+        h: 4 + Math.random() * 6,
+        color: this.colors[Math.floor(Math.random() * this.colors.length)],
+        rotation: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 12,
+        gravity: 0.18 + Math.random() * 0.08,
+        drag: 0.985,
+        alpha: 1
+      });
+    }
+  }
+
+  start() {
+    if (!this.ctx) return;
+    this.canvas.classList.remove("hidden");
+    this.resize();
+    window.addEventListener("resize", this.onResize);
+
+    this.spawnBurst(this.width * 0.5, this.height * 0.45, 115);
+    setTimeout(() => this.spawnBurst(this.width * 0.25, this.height * 0.4, 75), 240);
+    setTimeout(() => this.spawnBurst(this.width * 0.75, this.height * 0.4, 75), 400);
+
+    const render = () => {
+      this.ctx.clearRect(0, 0, this.width, this.height);
+
+      for (let i = this.particles.length - 1; i >= 0; i--) {
+        const p = this.particles[i];
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.vRot;
+        if (p.y > this.height * 0.8) {
+          p.alpha -= 0.025;
+        }
+
+        if (p.alpha <= 0 || p.y > this.height + 40) {
+          this.particles.splice(i, 1);
+          continue;
+        }
+
+        this.ctx.save();
+        this.ctx.globalAlpha = Math.max(p.alpha, 0);
+        this.ctx.translate(p.x, p.y);
+        this.ctx.rotate((p.rotation * Math.PI) / 180);
+        this.ctx.fillStyle = p.color;
+        this.ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        this.ctx.restore();
+      }
+
+      if (this.particles.length > 0) {
+        this.rafId = requestAnimationFrame(render);
+      } else {
+        this.stop();
+      }
+    };
+
+    this.rafId = requestAnimationFrame(render);
+  }
+
+  stop() {
+    if (this.rafId) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+    window.removeEventListener("resize", this.onResize);
+    this.canvas.classList.add("hidden");
+  }
+}
+
 function resolveTargetUrl() {
   const params = new URLSearchParams(window.location.search);
   const queryUrl = params.get("redirect") || params.get("url");
@@ -257,20 +294,17 @@ function resolveTargetUrl() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".mandala").forEach(populateMandala);
-
   const sound = new SoundEngine();
   const voice = new VoiceEngine();
+  const confetti = new ConfettiCelebration(document.getElementById("celebration-canvas"));
 
   const voiceToggle = document.getElementById("voice-toggle");
   const voiceOnIcon = document.getElementById("voice-icon-on");
   const voiceOffIcon = document.getElementById("voice-icon-off");
-  const voiceLabel = document.getElementById("voice-label");
 
   const soundToggle = document.getElementById("sound-toggle");
   const soundOnIcon = document.getElementById("sound-icon-on");
   const soundOffIcon = document.getElementById("sound-icon-off");
-  const soundLabel = document.getElementById("sound-label");
 
   const prelaunchView = document.getElementById("prelaunch-view");
   const countdownView = document.getElementById("countdown-view");
@@ -280,41 +314,45 @@ document.addEventListener("DOMContentLoaded", () => {
   const countdownNumber = document.getElementById("countdown-number");
   const countdownUnit = document.getElementById("countdown-unit");
   const countdownStatus = document.getElementById("countdown-status");
-  const countdownEyebrow = document.getElementById("countdown-eyebrow");
-  const redirectNotice = document.getElementById("redirect-notice");
-  const redirectNoticeText = document.getElementById("redirect-notice-text");
-  const manualRedirectLink = document.getElementById("manual-redirect-link");
 
-  const RING_CIRCUMFERENCE = 2 * Math.PI * 104; // matches r="104" in SVG
+  const celebrationModal = document.getElementById("celebration-modal");
+  const modalCloseBtn = document.getElementById("modal-close-btn");
+  const websiteLinkBox = document.getElementById("website-link-box");
+  const celebrationUrlLink = document.getElementById("celebration-url-link");
+  const openWebsiteBtn = document.getElementById("open-website-btn");
+  const autoOpenStatus = document.getElementById("auto-open-status");
+
+  // Matches r="108" in SVG progress ring
+  const RING_CIRCUMFERENCE = 2 * Math.PI * 108;
   ringProgress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
 
-  function bindPillToggle(button, onIcon, offIcon, labelEl, onText, offText, onChange) {
+  function bindIconToggle(button, onIcon, offIcon, onChange) {
     let active = true;
     button.addEventListener("click", () => {
       active = !active;
       button.setAttribute("aria-pressed", String(active));
       onIcon.classList.toggle("hidden", !active);
       offIcon.classList.toggle("hidden", active);
-      labelEl.textContent = active ? onText : offText;
       onChange(active);
     });
   }
 
-  bindPillToggle(voiceToggle, voiceOnIcon, voiceOffIcon, voiceLabel, "Voice On", "Voice Muted", (enabled) => {
+  bindIconToggle(voiceToggle, voiceOnIcon, voiceOffIcon, (enabled) => {
     voice.setEnabled(enabled);
   });
 
-  bindPillToggle(soundToggle, soundOnIcon, soundOffIcon, soundLabel, "Chimes On", "Chimes Muted", (enabled) => {
+  bindIconToggle(soundToggle, soundOnIcon, soundOffIcon, (enabled) => {
     sound.enabled = enabled;
   });
 
   let timerId = null;
+  let redirectIntervalId = null;
+  let redirectTimeoutId = null;
   let hasLaunched = false;
 
   function updateCountdownDisplay(remaining) {
     countdownNumber.textContent = String(remaining);
     countdownNumber.classList.remove("tick");
-    // Trigger reflow to restart pop animation cleanly on each second
     void countdownNumber.offsetWidth;
     countdownNumber.classList.add("tick");
 
@@ -325,26 +363,55 @@ document.addEventListener("DOMContentLoaded", () => {
     ringProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - fractionCompleted));
   }
 
-  function finishLaunch() {
-    countdownEyebrow.textContent = "Welcome to Stanya";
+  function showCelebrationPopup() {
     sound.playFanfare();
+    confetti.start();
 
     const targetUrl = resolveTargetUrl();
-    if (targetUrl) {
-      manualRedirectLink.href = targetUrl;
-      manualRedirectLink.classList.remove("hidden");
-      redirectNoticeText.textContent = `Redirecting to ${targetUrl}...`;
-      redirectNotice.classList.remove("hidden");
+    celebrationModal.classList.remove("hidden");
 
-      setTimeout(() => {
+    if (targetUrl) {
+      websiteLinkBox.classList.remove("hidden");
+      celebrationUrlLink.href = targetUrl;
+      celebrationUrlLink.textContent = targetUrl;
+
+      openWebsiteBtn.href = targetUrl;
+      openWebsiteBtn.classList.remove("hidden");
+
+      let secondsLeft = Math.max(1, Math.ceil(STANYA_CONFIG.postZeroDelayMs / 1000));
+      autoOpenStatus.textContent = `Opening website in ${secondsLeft}s...`;
+
+      redirectIntervalId = setInterval(() => {
+        secondsLeft -= 1;
+        if (secondsLeft > 0) {
+          autoOpenStatus.textContent = `Opening website in ${secondsLeft}s...`;
+        } else {
+          clearInterval(redirectIntervalId);
+          redirectIntervalId = null;
+          autoOpenStatus.textContent = "Opening Stanya website...";
+        }
+      }, 1000);
+
+      redirectTimeoutId = setTimeout(() => {
         window.location.href = targetUrl;
       }, STANYA_CONFIG.postZeroDelayMs);
     } else {
-      redirectNoticeText.innerHTML =
-        'Countdown complete! Set <code>STANYA_CONFIG.redirectUrl</code> in <code>script.js</code> (or open with <code>?redirect=https://your-server-url</code>) to automatically redirect to the Stanya website.';
-      redirectNotice.classList.remove("hidden");
+      autoOpenStatus.textContent = "Set STANYA_CONFIG.redirectUrl in script.js to auto-open the website.";
     }
   }
+
+  modalCloseBtn.addEventListener("click", () => {
+    if (redirectIntervalId) {
+      clearInterval(redirectIntervalId);
+      redirectIntervalId = null;
+    }
+    if (redirectTimeoutId) {
+      clearTimeout(redirectTimeoutId);
+      redirectTimeoutId = null;
+      autoOpenStatus.textContent = "Auto-open paused. Click above to open the website.";
+    }
+    celebrationModal.classList.add("hidden");
+  });
 
   function startLaunchSequence() {
     if (hasLaunched) return;
@@ -369,7 +436,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         clearInterval(timerId);
         voice.speakCount(0);
-        finishLaunch();
+        showCelebrationPopup();
       }
     }, 1000);
   }
