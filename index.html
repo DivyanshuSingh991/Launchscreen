@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stanya — Official Launch | Dept. of Paediatrics, G.S.V.M. Medical College, Kanpur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient warm radial backdrop -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="glow glow-warm"></div>
+    <div class="glow glow-pink"></div>
+    <div class="glow glow-lavender"></div>
+
+    <!-- Decorative pastel mandala motifs inspired by Stanya -->
+    <svg class="mandala mandala-top" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.55">
+        <circle cx="100" cy="100" r="14" fill="#FDE047" opacity="0.65" />
+        <g id="ring-inner"></g>
+      </g>
+    </svg>
+    <svg class="mandala mandala-bottom" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.6">
+        <circle cx="100" cy="100" r="14" fill="#FDE047" opacity="0.7" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+    <!-- Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M16 5.5C16 5.5 9 13.4 9 18.6C9 22.466 12.134 25.6 16 25.6C19.866 25.6 23 22.466 23 18.6C23 13.4 16 5.5 16 5.5Z"
+              fill="white"
+            />
+            <circle cx="16" cy="19.2" r="3" fill="#F59E0B" />
+          </svg>
+        </span>
+        <span class="brand-name">Stanya</span>
+      </div>
+
+      <div class="header-actions">
+        <button
+          id="voice-toggle"
+          class="pill-btn"
+          type="button"
+          aria-pressed="true"
+          title="Mute or unmute countdown female voice"
+        >
+          <svg id="voice-icon-on" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z" />
+          </svg>
+          <svg id="voice-icon-off" class="hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM12.293 7.293a1 1 0 011.414 0L15 8.586l1.293-1.293a1 1 0 111.414 1.414L16.414 10l1.293 1.293a1 1 0 01-1.414 1.414L15 11.414l-1.293 1.293a1 1 0 01-1.414-1.414L13.586 10l-1.293-1.293a1 1 0 010-1.414z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <span id="voice-label">Voice On</span>
+        </button>
+        <button
+          id="sound-toggle"
+          class="pill-btn"
+          type="button"
+          aria-pressed="true"
+          title="Toggle launch chime sound"
+        >
+          <svg id="sound-icon-on" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path
+              d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 5.757a1 1 0 011.414 0A6.972 6.972 0 0118 10a6.972 6.972 0 01-1.929 4.243 1 1 0 11-1.414-1.414A4.978 4.978 0 0016 10a4.978 4.978 0 00-1.343-3.536 1 1 0 010-1.414zm-2.829 2.829a1 1 0 011.415 0A2.99 2.99 0 0114 10a2.99 2.99 0 01-.757 1.414 1 1 0 11-1.415-1.414A1 1 0 0012 10a1 1 0 00-.172-.586 1 1 0 010-1.414z"
+            />
+          </svg>
+          <svg id="sound-icon-off" class="hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM12.293 7.293a1 1 0 011.414 0L15 8.586l1.293-1.293a1 1 0 111.414 1.414L16.414 10l1.293 1.293a1 1 0 01-1.414 1.414L15 11.414l-1.293 1.293a1 1 0 01-1.414-1.414L13.586 10l-1.293-1.293a1 1 0 010-1.414z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <span id="sound-label">Chimes On</span>
+        </button>
+        <span class="ceremony-badge">Official Launch Ceremony</span>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="stage">
+      <div class="dept-pill">
+        <span class="dept-dot" aria-hidden="true"></span>
+        <span>Dept. of Paediatrics &middot; G.S.V.M. Medical College, Kanpur</span>
+      </div>
+
+      <!-- Pre-Launch View -->
+      <section id="prelaunch-view" class="view active" aria-labelledby="hero-heading">
+        <h1 id="hero-heading" class="hero-title">
+          Every mother,<br />
+          <span class="gradient-text">supported every day.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Breastfeeding, vaccines and baby care &mdash; guidance from your doctors, right on your phone, in your language.
+        </p>
+
+        <div class="launch-card">
+          <p class="launch-kicker">Inaugural Dedication</p>
+
+          <button id="launch-btn" class="launch-btn" type="button">
+            <span class="launch-btn-glow" aria-hidden="true"></span>
+            <svg class="launch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+              <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+              <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+            </svg>
+            <span>Launch Stanya</span>
+          </button>
+
+          <div class="highlights-row" aria-label="Platform highlights">
+            <div class="highlight-chip">
+              <strong>7</strong> <span>easy lessons</span>
+            </div>
+            <span class="chip-sep" aria-hidden="true">&bull;</span>
+            <div class="highlight-chip">
+              <strong>6</strong> <span>check-ins</span>
+            </div>
+            <span class="chip-sep" aria-hidden="true">&bull;</span>
+            <div class="highlight-chip">
+              <strong>24&times;7</strong> <span>ask the doctors</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Countdown View -->
+      <section id="countdown-view" class="view hidden" aria-live="polite">
+        <p class="countdown-eyebrow" id="countdown-eyebrow">Launching Stanya</p>
+
+        <div class="ring-wrapper">
+          <svg class="progress-ring" viewBox="0 0 240 240" aria-hidden="true">
+            <defs>
+              <linearGradient id="stanyaRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#EC2F7A" />
+                <stop offset="52%" stop-color="#F59E0B" />
+                <stop offset="100%" stop-color="#8B5CF6" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="120" cy="120" r="104" />
+            <circle id="ring-progress" class="ring-fill" cx="120" cy="120" r="104" />
+          </svg>
+
+          <div class="countdown-center">
+            <span id="countdown-number" class="countdown-number">10</span>
+            <span id="countdown-unit" class="countdown-unit">seconds</span>
+          </div>
+        </div>
+
+        <p id="countdown-status" class="countdown-status">Preparing maternal &amp; newborn care modules...</p>
+
+        <!-- Shown only if redirect URL has not been configured yet -->
+        <div id="redirect-notice" class="redirect-notice hidden">
+          <p id="redirect-notice-text"></p>
+          <a id="manual-redirect-link" class="manual-link hidden" href="#">Open Stanya Website &rarr;</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Feature Strip matching Stanya cards -->
+    <footer class="pillars-strip" aria-label="Core care pillars">
+      <div class="pillar-card pillar-pink">
+        <span class="pillar-title">1 hour</span>
+        <span class="pillar-desc">Early initiation</span>
+      </div>
+      <div class="pillar-card pillar-amber">
+        <span class="pillar-title">Colostrum</span>
+        <span class="pillar-desc">Baby&rsquo;s first shield</span>
+      </div>
+      <div class="pillar-card pillar-blue">
+        <span class="pillar-title">6 months</span>
+        <span class="pillar-desc">Exclusive breast milk</span>
+      </div>
+      <div class="pillar-card pillar-purple">
+        <span class="pillar-title">8&ndash;12</span>
+        <span class="pillar-desc">Feeds every 24 hours</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
