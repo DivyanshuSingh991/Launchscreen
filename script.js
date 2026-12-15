@@ -6,7 +6,7 @@
  * You can also override it via query string: ?redirect=https://...
  */
 const STANYA_CONFIG = {
-  redirectUrl: "https://revoice-diagnostics.vercel.app/",
+  redirectUrl: "https://stanya.work/",
   countdownSeconds: 10,
   postZeroDelayMs: 1100
 };
